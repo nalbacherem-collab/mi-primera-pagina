@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¿Perfecto o indefinido? — Práctica de español B1</title>
+  <style>
+    /* ==========================================================================
+       Variables de diseño y tema visual (sin dependencias externas)
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success-bg: #ecfdf5;
+      --success-border: #10b981;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #ef4444;
+      --error-text: #991b1b;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Adaptación automática si el dispositivo usa modo oscuro */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-page: #0f172a;
+        --bg-card: #1e293b;
+        --bg-subtle: #273449;
+        --text-main: #f1f5f9;
+        --text-muted: #cbd5e1;
+        --border-color: #334155;
+        --primary: #3b82f6;
+        --primary-hover: #60a5fa;
+        --primary-light: #1e3a8a;
+        --success-bg: #064e3b;
+        --success-border: #34d399;
+        --success-text: #d1fae5;
+        --error-bg: #7f1d1d;
+        --error-border: #f87171;
+        --error-text: #fee2e2;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    /* ==========================================================================
+       Estilos base y tipografía clara
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 1.25rem 1rem 3rem;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ==========================================================================
+       Encabezado e introducción
+       ========================================================================== */
+    .header {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.2rem);
+      line-height: 1.25;
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+    }
+
+    .intro {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* ==========================================================================
+       Barra de progreso
+       ========================================================================== */
+    .progress-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.25rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--border-color);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================================================
+       Tarjetas de preguntas
+       ========================================================================== */
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .question-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.25s ease;
+    }
+
+    .question-number {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 500;
+      margin-bottom: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .blank {
+      display: inline-block;
+      min-width: 5.5rem;
+      padding: 0.05rem 0.5rem;
+      margin: 0 0.15rem;
+      border-bottom: 2px dashed var(--primary);
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      border-radius: 4px;
+      transition: all 0.25s ease;
+    }
+
+    .blank.filled-correct {
+      border-bottom: 2px solid var(--success-border);
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .blank.filled-incorrect {
+      border-bottom: 2px solid var(--error-border);
+      background-color: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+      min-height: 48px; /* Tamaño táctil cómodo en móviles */
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .option-btn.is-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      opacity: 1;
+    }
+
+    .option-btn.is-incorrect {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       Caja de feedback inmediato
+       ========================================================================== */
+    .feedback {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+      line-height: 1.5;
+      border-left: 4px solid transparent;
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback.visible {
+      display: block;
+    }
+
+    .feedback.correct {
+      background-color: var(--success-bg);
+      border-left-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback.incorrect {
+      background-color: var(--error-bg);
+      border-left-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    /* ==========================================================================
+       Tarjeta de resultados finales
+       ========================================================================== */
+    .result-card {
+      display: none;
+      margin-top: 1.75rem;
+      background-color: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .score-display {
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0.35rem 0 0.75rem;
+    }
+
+    .result-message {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 500px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .restart-btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.75rem;
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color 0.2s ease, transform 0.12s ease;
+    }
+
+    .restart-btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .restart-btn:active {
+      transform: scale(0.98);
+    }
+
+    .restart-btn:focus-visible {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       Animaciones y adaptación a pantallas pequeñas
+       ========================================================================== */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .header,
+      .question-card,
+      .result-card {
+        padding: 1.25rem 1.1rem;
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Encabezado con título e introducción de dos frases -->
+    <header class="header">
+      <span class="badge">Español ELE · Nivel B1</span>
+      <h1>¿Perfecto o indefinido?</h1>
+      <p class="intro">
+        En español usamos el pretérito perfecto para acciones pasadas conectadas con el presente y el pretérito indefinido para hechos terminados en un pasado cerrado. Fíjate bien en los marcadores temporales de cada frase y elige la opción correcta.
+      </p>
+    </header>
+
+    <!-- Barra de progreso interactiva -->
+    <section class="progress-wrapper" aria-label="Progreso del test">
+      <div class="progress-meta">
+        <span id="progress-text">Respondidas: 0 de 5</span>
+        <span id="live-score">Aciertos: 0</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Contenedor donde se generan las 5 frases del test -->
+    <section id="quiz-container" class="quiz-list" aria-label="Preguntas del test"></section>
+
+    <!-- Panel de puntuación final y botón para repetir -->
+    <section id="result-card" class="result-card" aria-live="polite">
+      <h2>¡Test completado!</h2>
+      <div id="final-score" class="score-display">0 / 5</div>
+      <p id="result-message" class="result-message"></p>
+      <button id="restart-btn" type="button" class="restart-btn">Repetir el test</button>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Banco de preguntas para nivel B1 (ELE).
+     * Cada objeto contiene las partes de la frase, el infinitivo de pista,
+     * las opciones, la respuesta correcta y la explicación gramatical.
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        before: "Hoy ",
+        hint: "(desayunar, yo)",
+        after: " tostadas con tomate antes de salir de casa.",
+        options: ["he desayunado", "desayuné"],
+        correct: "he desayunado",
+        explanation: "Usamos el pretérito perfecto porque «hoy» indica un periodo de tiempo que todavía no ha terminado."
+      },
+      {
+        id: 2,
+        before: "Ayer ",
+        hint: "(ir, nosotros)",
+        after: " al cine a ver una película española muy divertida.",
+        options: ["hemos ido", "fuimos"],
+        correct: "fuimos",
+        explanation: "Usamos el pretérito indefinido porque «ayer» señala un momento completamente terminado en el pasado."
+      },
+      {
+        id: 3,
+        before: "Esta semana María ",
+        hint: "(trabajar)",
+        after: " muchas horas en su nuevo proyecto.",
+        options: ["ha trabajado", "trabajó"],
+        correct: "ha trabajado",
+        explanation: "Usamos el pretérito perfecto porque «esta semana» incluye el presente y aún sigue en curso."
+      },
+      {
+        id: 4,
+        before: "El verano pasado mis amigos ",
+        hint: "(viajar)",
+        after: " por el norte de España en tren.",
+        options: ["han viajado", "viajaron"],
+        correct: "viajaron",
+        explanation: "Usamos el pretérito indefinido porque «el verano pasado» es una etapa cerrada y desconectada del presente."
+      },
+      {
+        id: 5,
+        before: "Todavía no ",
+        hint: "(terminar, tú)",
+        after: " de leer el libro que te presté.",
+        options: ["has terminado", "terminaste"],
+        correct: "has terminado",
+        explanation: "Usamos el pretérito perfecto con «todavía no» porque expresa una situación abierta hasta el momento actual."
+      }
+    ];
+
+    // Estado interno del test
+    let answeredCount = 0;
+    let score = 0;
+
+    // Referencias a elementos del DOM
+    const quizContainer = document.getElementById("quiz-container");
+    const progressText = document.getElementById("progress-text");
+    const liveScore = document.getElementById("live-score");
+    const progressFill = document.getElementById("progress-fill");
+    const resultCard = document.getElementById("result-card");
+    const finalScoreEl = document.getElementById("final-score");
+    const resultMessageEl = document.getElementById("result-message");
+    const restartBtn = document.getElementById("restart-btn");
+
+    /**
+     * Mezcla una copia de un arreglo para variar el orden de los botones al reiniciar.
+     * @param {Array} items - Lista de opciones originales.
+     * @returns {Array} Nueva lista con el orden aleatorio.
+     */
+    function shuffleArray(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * Actualiza la barra de progreso y el contador de aciertos.
+     */
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const percentage = (answeredCount / total) * 100;
+      progressText.textContent = `Respondidas: ${answeredCount} de ${total}`;
+      liveScore.textContent = `Aciertos: ${score}`;
+      progressFill.style.width = `${percentage}%`;
+    }
+
+    /**
+     * Muestra la tarjeta de puntuación final con un mensaje adaptado al resultado.
+     */
+    function showFinalResults() {
+      const total = QUESTIONS.length;
+      finalScoreEl.textContent = `${score} / ${total}`;
+
+      if (score === total) {
+        resultMessageEl.textContent = "¡Excelente trabajo! Dominas muy bien los marcadores temporales del perfecto y del indefinido.";
+      } else if (score >= 3) {
+        resultMessageEl.textContent = "¡Buen resultado! Vas por muy buen camino; repasa las explicaciones de las frases falladas y vuelve a intentarlo.";
+      } else {
+        resultMessageEl.textContent = "¡Ánimo! Presta atención a si el marcador temporal está abierto («hoy», «esta semana») o cerrado («ayer», «el verano pasado») e inténtalo de nuevo.";
+      }
+
+      resultCard.classList.add("visible");
+      resultCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    /**
+     * Gestiona la selección de una opción por parte del estudiante.
+     * @param {Object} question - Objeto de la pregunta actual.
+     * @param {string} selectedOption - Texto elegido por el usuario.
+     * @param {HTMLElement} cardEl - Elemento contenedor de la tarjeta.
+     * @param {HTMLButtonElement} clickedBtn - Botón pulsado.
+     */
+    function handleAnswer(question, selectedOption, cardEl, clickedBtn) {
+      const buttons = cardEl.querySelectorAll(".option-btn");
+      const blankEl = cardEl.querySelector(".blank");
+      const feedbackEl = cardEl.querySelector(".feedback");
+      const isCorrect = selectedOption === question.correct;
+
+      // Desactivar los botones de esta pregunta para evitar cambios posteriores
+      buttons.forEach((btn) => {
+        btn.disabled = true;
+        if (btn.dataset.option === question.correct) {
+          btn.classList.add("is-correct");
+        }
+      });
+
+      // Actualizar el hueco de la frase y el feedback visual
+      blankEl.textContent = selectedOption;
+
+      if (isCorrect) {
+        score += 1;
+        blankEl.classList.add("filled-correct");
+        feedbackEl.classList.add("correct", "visible");
+        feedbackEl.innerHTML = `<span class="feedback-title">¡Correcto!</span>${question.explanation}`;
+      } else {
+        clickedBtn.classList.add("is-incorrect");
+        blankEl.classList.add("filled-incorrect");
+        feedbackEl.classList.add("incorrect", "visible");
+        feedbackEl.innerHTML = `<span class="feedback-title">No es correcto. La opción adecuada es «${question.correct}».</span>${question.explanation}`;
+      }
+
+      answeredCount += 1;
+      updateProgress();
+
+      // Si ya se han respondido todas las preguntas, mostrar el resultado final
+      if (answeredCount === QUESTIONS.length) {
+        showFinalResults();
+      }
+    }
+
+    /**
+     * Renderiza todas las preguntas en pantalla y reinicia el estado del test.
+     */
+    function renderQuiz() {
+      try {
+        answeredCount = 0;
+        score = 0;
+        quizContainer.innerHTML = "";
+        resultCard.classList.remove("visible");
+        updateProgress();
+
+        QUESTIONS.forEach((question, index) => {
+          const card = document.createElement("article");
+          card.className = "question-card";
+
+          const numberEl = document.createElement("div");
+          numberEl.className = "question-number";
+          numberEl.textContent = `Frase ${index + 1} de ${QUESTIONS.length}`;
+
+          const textEl = document.createElement("p");
+          textEl.className = "question-text";
+
+          const blankSpan = document.createElement("span");
+          blankSpan.className = "blank";
+          blankSpan.textContent = "______";
+
+          textEl.append(
+            document.createTextNode(question.before),
+            blankSpan,
+            document.createTextNode(` ${question.hint}${question.after}`)
+          );
+
+          const optionsGrid = document.createElement("div");
+          optionsGrid.className = "options-grid";
+
+          // Mezclar el orden de las dos opciones en cada intento
+          const randomizedOptions = shuffleArray(question.options);
+          randomizedOptions.forEach((optionText) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.textContent = optionText;
+            btn.dataset.option = optionText;
+
+            btn.addEventListener("click", () => {
+              handleAnswer(question, optionText, card, btn);
+            });
+
+            optionsGrid.appendChild(btn);
+          });
+
+          const feedbackEl = document.createElement("div");
+          feedbackEl.className = "feedback";
+          feedbackEl.setAttribute("role", "status");
+
+          card.append(numberEl, textEl, optionsGrid, feedbackEl);
+          quizContainer.appendChild(card);
+        });
+      } catch (error) {
+        quizContainer.textContent = "Ha ocurrido un error al cargar el test. Recarga la página para intentarlo de nuevo.";
+      }
+    }
+
+    // Evento del botón para reiniciar el test y volver al inicio
+    restartBtn.addEventListener("click", () => {
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Inicializar el test al cargar el documento
+    document.addEventListener("DOMContentLoaded", renderQuiz);
+  </script>
+</body>
+</html>
